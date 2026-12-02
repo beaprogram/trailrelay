@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "TrailRelay",
+    "slug": "trailrelay",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "ios": {"bundleIdentifier": "dev.beaprogram.trailrelay"},
+    "android": {"package": "dev.beaprogram.trailrelay"},
+    "plugins": [
+      "expo-sqlite",
+      ["expo-image-picker", {"photosPermission": "Attach a photo to a trail observation.", "cameraPermission": "Capture a photo for a trail observation.", "microphonePermission": false}]
+    ],
+    "web": {"bundler": "metro"}
+  }
+}
