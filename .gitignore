@@ -5,3 +5,6 @@ dist*/
 playwright-report/
 test-results/
 .DS_Store
+.native-test/
+build/
+__pycache__/

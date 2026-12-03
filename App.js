@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  AppState, Image, Pressable, SafeAreaView, ScrollView, StyleSheet,
+  AppState, Image, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet,
   Text, TextInput, View,
 } from 'react-native';
 import * as Crypto from 'expo-crypto';
@@ -122,11 +122,16 @@ export default function App() {
     setDraft(previous => previous && ({ ...previous, value: { ...previous.value, [field]: value } }));
   }
 
-  async function pickPhoto() {
+  async function pickPhoto(useCamera = false) {
     try {
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ['images'], allowsEditing: true, quality: .6, base64: true,
-      });
+      if (useCamera) {
+        const permission = await ImagePicker.requestCameraPermissionsAsync();
+        if (!permission.granted) return setMessage('Camera access is off. You can attach a photo from your library.');
+      }
+      const options = { mediaTypes: ['images'], quality: .48, base64: true };
+      const result = useCamera
+        ? await ImagePicker.launchCameraAsync(options)
+        : await ImagePicker.launchImageLibraryAsync(options);
       if (result.canceled) return;
       const bytes = result.assets[0].base64;
       if (!bytes || !bytes.startsWith('/9j/') || bytes.length > Math.ceil(maxPhotoBytes / 3) * 4) {
@@ -170,7 +175,8 @@ export default function App() {
           value={draft.value.details} maxLength={2000} onChangeText={text => change('details', text)} />
         <Photo bytes={draft.value.photo} />
         <View style={styles.wrap}>
-          <Button small outline onPress={pickPhoto}>{draft.value.photo ? 'Change photo' : 'Attach photo'}</Button>
+          <Button small outline onPress={() => pickPhoto()}>{draft.value.photo ? 'Change photo' : 'Attach photo'}</Button>
+          {Platform.OS !== "web" && <Button small outline onPress={() => pickPhoto(true)}>Take photo</Button>}
           {draft.value.photo && <Button small outline onPress={() => change('photo', null)}>Remove photo</Button>}
         </View>
         <View style={styles.wrap}>

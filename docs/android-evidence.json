@@ -1,0 +1,15 @@
+{
+  "android_api": "35",
+  "run_type": "bundled APK",
+  "camera": "emulator virtual scene",
+  "trials": [
+    {
+      "survived_offline_restart": true,
+      "server_records": 1,
+      "attachments": 1,
+      "http_attempts": 2,
+      "replays": 1,
+      "seconds_reconnect_to_verified": 8.9
+    }
+  ]
+}
